@@ -38,7 +38,7 @@ def analyze_transcript(transcript: str) -> dict:
     """
 
     response = client.chat.completions.create(
-        model="llama3-8b-8192",
+        model=os.getenv("GROQ_MODEL", "openai/gpt-oss-120b"),
         messages=[{"role": "user", "content": prompt}],
         temperature=0.3
     )

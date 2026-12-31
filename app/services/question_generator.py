@@ -77,7 +77,7 @@ def generate_interview_questions(job_roles: str, duration_minutes: int, extra_in
     """
 
     response = client.chat.completions.create(
-        model="llama-3.3-70b-versatile",
+        model=os.getenv("GROQ_MODEL", "openai/gpt-oss-120b"),
         messages=[{"role": "user", "content": prompt}],
         temperature=0.7
     )
